@@ -1,60 +1,51 @@
 # Tibo Data Tools
 
-Read-only Polymarket microstructure auditing & structured B2B web data feeds.
+Read-only Polymarket wallet conservation auditing & structured B2B web data packs (deterministic 5-file `.tar.gz` + `SHA256SUMS.txt`).
 
-- **Landing page:** [tibo-official.github.io](https://tibo-official.github.io)
-- **Contact:** [tibo95271@gmail.com](mailto:tibo95271@gmail.com)
-
----
-
-## Open-Source Tooling
-
-### [`polyedge-audit`](https://github.com/tibo-official/polyedge-audit) (MIT)
-
-Read-only Python CLI for auditing Polymarket leaderboard wallets and live CLOB L2 orderbook execution friction:
-
-- Screens leaderboard wallets for `SPLIT` / `MERGE` / `CONVERSION` arbitrage noise, two-sided market-making, short holding times, and closed-position sample size.
-- Normalizes live CLOB `/book` depth and walks `$500` / `$2,000` notional for VWAP slippage and CLOB V2 dynamic taker fees from Gamma `feeSchedule`.
-- Standard-library Python, machine-readable JSON output. **Zero private keys, zero API secrets, zero order placement.**
+- **Storefront & Live Samples:** [tibo-official.github.io](https://tibo-official.github.io)
+- **Scope & Quote Desk:** [tibo95271@gmail.com](mailto:tibo95271@gmail.com)
+- **Open-Source CLI & Recompute Bundles:** [github.com/tibo-official/polyedge-audit](https://github.com/tibo-official/polyedge-audit)
 
 ---
 
-## Custom & Batch Data Delivery (Sample-First)
+## Fixed-Scope Read-Only Data Packs (Sample-First)
 
-All batch deliveries are read-only snapshots or diffs from public endpoints, shipped as clean **JSONL + CSV** with a **SHA-256** verification manifest (`SHA256SUMS.txt`).
+Every delivery ships as a deterministic 5-file `.tar.gz` archive (`data.csv`, `data.jsonl`, `summary.json`, `METHODOLOGY.md`, `SHA256SUMS.txt`). Inspect live sanitized samples (`HTTP 200`) before sending any target list:
 
-| Offering | Scope & Schema | Starting Price |
+| SKU | Scope & Verified Schema | Live Public Sample | Flat Price |
+| --- | --- | --- | --- |
+| **`POLY-AUDIT-50`** | Up to **50 Polymarket wallets** · **32-column** CSV + JSONL on `activity_pre_fee_nominal` basis (`CONVERSION` & share-deficit fail-closed; wallets with `>20%` conservation-unknown excluded) | [`poly-audit-50-sample.csv`](https://tibo-official.github.io/samples/poly-audit-50-sample.csv) | **$49** |
+| **`ATS-SNAPSHOT-25`** | Up to **25 companies** · **15-column** CSV + JSONL normalized across Greenhouse, Lever, Ashby & Workday with SSRF public-IP verification and SHA-256 `content_hash` | [`ats-snapshot-25-sample.csv`](https://tibo-official.github.io/samples/ats-snapshot-25-sample.csv) | **$39** |
+| **`ADS-RADAR-25`** | Up to **25 target domains** · **13-column** CSV + JSONL from Google Ads Transparency Center strictly bound on RPC field `"14"` target-domain match | [`ads-radar-25-sample.csv`](https://tibo-official.github.io/samples/ads-radar-25-sample.csv) | **$59** |
+
+---
+
+## Open Methodology Benchmark Reports (Zero-Dependency Recompute)
+
+Every benchmark ships with a pure Python 3.9+ standard-library recompute bundle (`python3 -I recompute.py`, `diff_count == 0` offline):
+
+| Benchmark Report | Key Empirical Findings | Live Report & Recompute Bundle |
 | --- | --- | --- |
-| **Polymarket Wallet & Depth Audit Batches** | 25–100 target wallets + live `$500`/`$2,000` CLOB L2 VWAP slippage & CLOB V2 dynamic taker fee audit reports | **from $49 USDC/USDT** |
-| **Public ATS Hiring-Signal Snapshots & Diffs** | Greenhouse, Lever, Ashby & Workday normalized **21-field schema** + SHA-256 `content_hash` diffing (`new` / `updated` / `closed`) | **from $75 USDC/USDT** |
-| **Public Google Ads Transparency Snapshots & Diffs** | Public Google Ads Transparency Center creatives in a normalized **16-field schema** (advertiser ID, format, active dates, preview/image URLs, `content_hash`) | **from $79 USDC/USDT** |
+| **`polymarket-top200-audit`** | Monthly Top-200 Polymarket wallets (`76,391` activity events): **14/200** share-conserved, **8/200** copy-eligible, `512` `CONVERSION` events fail-closed; median `$500` CLOB buy slippage **364.94 bps** across 30 live books | [Read Report](https://tibo-official.github.io/reports/polymarket-top200-audit/) · [Bundle](https://github.com/tibo-official/polyedge-audit/tree/main/reports/polymarket-top200-audit) |
+| **`ai-saas-signals-2026q4`** | `261` YC B2B AI candidates (`team_size >= 25`) → **70** domain-verified ATS boards (**1,640** open roles, median `14.5`); **53** run field `"14"` domain-bound US Google Ads (`1,261` lower-bound creatives), **5** verified zero-ads | [Read Report](https://tibo-official.github.io/reports/ai-saas-signals-2026q4/) · [Bundle](https://github.com/tibo-official/polyedge-audit/tree/main/reports/ai-saas-signals-2026q4) |
 
 ---
 
-## How Ordering Works (Sample-First, Zero-KYC Settlement)
+## Open-Source CLI: [`polyedge-audit`](https://github.com/tibo-official/polyedge-audit) (MIT)
 
-1. **Send scope** — Email target wallets, company domains, or keywords + desired schema to [tibo95271@gmail.com](mailto:tibo95271@gmail.com) (or open an issue on [`polyedge-audit`](https://github.com/tibo-official/polyedge-audit/issues)).
-2. **Verify a free sample first** — Receive a free 20-row verified sample (or 3 wallets + 2 orderbooks for Polymarket audits) before paying anything.
-3. **Settle on-chain & receive full delivery** — Pay directly via non-custodial USDC/USDT and receive full JSONL/CSV + SHA-256 verification manifest (`SHA256SUMS.txt`) upon finality.
+Standard-library Python CLI for screening Polymarket leaderboard wallets (`SPLIT` / `MERGE` / `CONVERSION` noise, two-sided market-making, holding time, closed-position sample size) and walking live CLOB `/book` depth for `$500` / `$2,000` VWAP slippage & CLOB V2 dynamic taker fees.
 
 ---
 
-## Public Non-Custodial Settlement Addresses
+## Scope-First Ordering & Point-to-Point Settlement
 
-Receive-only public addresses. Verify network and token before sending, then reply with your `tx_hash`.
-
-| Network | Accepted Assets | Public Receive-Only Address |
-| --- | --- | --- |
-| **EVM** (Base / Polygon / Arbitrum) | USDC or USDT | `0x2eaa97FDddE72Fd968Ae9cbF997125e24c559f6f` |
-| **Solana** | USDC (SPL) | `BujnGMzqQNJYpW1mbWNTWt2w5iGmjfY3vF8uPUb3k5nV` |
-| **Tron** | USDT (TRC-20) | `TUnUxgSNweKzVW678T9E42wRiaFNRXuuAe` |
+1. **Inspect samples & send target list** — Download the sanitized CSV samples above, then email your SKU and target list (wallets, company domains, or advertiser domains) to [tibo95271@gmail.com](mailto:tibo95271@gmail.com) or open an issue on [`polyedge-audit`](https://github.com/tibo-official/polyedge-audit/issues).
+2. **Confirm coverage & targeted preview** — Public endpoint reachability and edge cases are verified against our precomputed target catalog and live read-only endpoints; you receive a scoped summary, targeted preview snippet, and confirmed flat quote (`$39` / `$49` / `$59`).
+3. **Point-to-point settlement & delivery** — Non-custodial USDC/USDT receive instructions for your preferred network (Base, Polygon, Arbitrum, Solana, or Tron) are issued point-to-point inside your confirmed quote reply. Full 5-file `.tar.gz` + `SHA256SUMS.txt` ships once finality confirms.
 
 ---
 
-## Scope & Security Boundaries
+## Operational & Custody Boundaries
 
-- Strictly read-only public data pipelines: no private key custody, no automated trade execution, no return guarantees.
-- Publicly accessible sources only: no CAPTCHA bypasses, login-wall circumvention, or private account scraping.
-- Independent open-source tooling (`github.com/tibo-official/polyedge-audit`); not affiliated with hosted copy-trading services.
-
-Full catalog and copyable settlement details: **[https://tibo-official.github.io](https://tibo-official.github.io)**
+- **Zero private keys:** Never displays static reusable cold-wallet addresses on public pages, never runs browser wallet connectors, and never requests private keys, seed phrases, trading API keys, or login credentials.
+- **Strictly read-only public endpoints:** No CAPTCHA bypass, no login-wall circumvention, and no private account scraping. Unavailable endpoints and conservation-unknown wallets are disclosed transparently in `summary.json`.
