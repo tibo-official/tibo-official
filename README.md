@@ -31,11 +31,11 @@ Every benchmark ships with a pure Python 3.9+ standard-library recompute bundle 
 
 ---
 
-## Precomputed Instant-Sample Coverage (`1,205` Verified Targets · `2026-12-26`)
+## Precomputed Instant-Sample Coverage (`1,263` Verified Targets · `2026-12-26`)
 
 - **Polymarket Multi-Board Pool (`1,020` distinct wallets across `day/week/month/all` × `PNL/VOLUME`):** **89 / 1,020 (`8.73%`)** pass pre-fee cash-flow conservation without unresolved `CONVERSION` gaps; **23 / 1,020 (`2.25%`)** pass all 6 directional copy-eligibility checks (`week:PNL` **14/344** [`4.07%`] vs `all:PNL` **6/305** [`1.97%`]; `week:VOLUME` **51/374** [`13.64%`] conserved).
-- **Multi-ATS Hiring Pool (`153` strictly domain-verified companies · `3,334` open roles):** Bound via first-party HTML link attributes or job-URL domain ownership (`evidence_version = 4`, unverified slug collisions rejected fail-closed).
-- **Google Ads Transparency Pool (`70` probed B2B domains · `64` active advertisers · `3,297` field-`"14"` domain-bound creatives).**
+- **Multi-ATS Hiring Pool (`211` strictly domain-verified companies · `3,866` open roles):** Bound via first-party HTML link attributes or job-URL domain ownership (`evidence_version = 4`, unverified slug collisions rejected fail-closed).
+- **Google Ads Transparency Pool (`243` probed B2B domains · `162` active advertisers · `5,429` field-`"14"` domain-bound creatives).**
 
 ---
 
