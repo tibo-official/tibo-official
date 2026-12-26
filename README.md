@@ -31,13 +31,13 @@ Every benchmark ships with a pure Python 3.9+ standard-library recompute bundle 
 
 ---
 
-## Precomputed Instant-Sample Coverage (`1,595` Verified Targets · `2026-12-26`)
+## Precomputed Instant-Sample Coverage (`2,033` Verified Targets · `2026-12-26`)
 
-- **Polymarket Multi-Board Pool (`1,320` distinct wallets across `day/week/month/all` × `PNL/VOLUME`):** **105 / 1,320 (`7.95%`)** pass pre-fee cash-flow conservation without unresolved `CONVERSION` gaps; **34 / 1,320 (`2.58%`)** pass all 6 directional copy-eligibility checks (best density `week:PNL` **17/439** [`3.87%`]; `week:VOLUME` **55/433** [`12.70%`] conserved).
-- **Multi-page rank depth:** ranks `#1–200` **28/1,064** copy-eligible (`2.63%`) · **90/1,064** conserved (`8.46%`); ranks `#201+` **6/256** copy-eligible (`2.34%`) · **15/256** conserved (`5.86%`).
-- **Multi-ATS Hiring Pool (`243` strictly domain-verified companies · `4,042` open roles · `1,570` remote):** Bound via first-party HTML link attributes or job-URL domain ownership (`evidence_version = 4`, unverified slug collisions rejected fail-closed).
-- **Google Ads Transparency Pool (`275` probed B2B domains · `177` active domains · `5,600` field-`"14"` domain-bound creatives · `98` verified zero-ads).**
-- **Public coverage exports:** [`b2b-verified-coverage.csv`](https://tibo-official.github.io/samples/b2b-verified-coverage.csv) (`275` verified B2B domains · 9 columns) · [`catalog-coverage.json`](https://tibo-official.github.io/samples/catalog-coverage.json) (aggregate pool, board & rank-tier metrics).
+- **Polymarket Multi-Board Pool (`1,720` distinct wallets across `day/week/month/all` × `PNL/VOLUME`):** **144 / 1,720 (`8.37%`)** pass pre-fee cash-flow conservation without unresolved `CONVERSION` gaps; **46 / 1,720 (`2.67%`)** pass all 6 directional copy-eligibility checks (best density `week:PNL` **19/507** [`3.75%`]; `week:VOLUME` **65/503** [`12.92%`] conserved).
+- **Multi-page rank depth:** ranks `#1–200` **33/1,113** copy-eligible (`2.96%`) · **100/1,113** conserved (`8.98%`); ranks `#201+` **13/607** copy-eligible (`2.14%`) · **44/607** conserved (`7.25%`).
+- **Multi-ATS Hiring Pool (`256` strictly domain-verified companies · `7,276` open roles · `2,124` remote):** Bound via first-party HTML link attributes or job-URL domain ownership (`evidence_version = 4`, unverified slug collisions rejected fail-closed).
+- **Google Ads Transparency Pool (`313` probed B2B domains · `209` active domains · `6,560` field-`"14"` domain-bound creatives · `104` verified zero-ads).**
+- **Public coverage exports:** [`b2b-verified-coverage.csv`](https://tibo-official.github.io/samples/b2b-verified-coverage.csv) (`313` verified B2B domains · 9 columns) · [`catalog-coverage.json`](https://tibo-official.github.io/samples/catalog-coverage.json) (aggregate pool, board & rank-tier metrics).
 
 ---
 
