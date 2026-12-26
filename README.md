@@ -31,13 +31,13 @@ Every benchmark ships with a pure Python 3.9+ standard-library recompute bundle 
 
 ---
 
-## Precomputed Instant-Sample Coverage (`10,118` Verified Targets · `2026-12-26`)
+## Precomputed Instant-Sample Coverage (`11,036` Verified Targets · `2026-12-26`)
 
-- **Polymarket Multi-Board Pool (`9,326` distinct wallets across `day/week/month/all` × `PNL/VOLUME`):** **866 / 9,326 (`9.29%`)** pass pre-fee cash-flow conservation without unresolved `CONVERSION` gaps; **156 / 9,326 (`1.67%`)** pass all 6 directional copy-eligibility checks (best density `day:PNL` **78/2766** [`2.82%`]; `all:PNL` **250/2188** [`11.43%`] conserved).
-- **Multi-page rank depth:** ranks `#1–200` **34/1,148** copy-eligible (`2.96%`) · **102/1,148** conserved (`8.89%`); ranks `#201+` **122/8,178** copy-eligible (`1.49%`) · **764/8,178** conserved (`9.34%`).
-- **Multi-ATS Hiring Pool (`325` strictly domain-verified companies · `11,261` open roles · `3,660` remote):** Bound via first-party HTML link attributes or job-URL domain ownership (`evidence_version = 4`, unverified slug collisions rejected fail-closed).
+- **Polymarket Multi-Board & Active-Tape Pool (`10,216` distinct wallets across `day/week/month/all` × `PNL/VOLUME` + 7 sector boards):** **977 / 10,216 (`9.56%`)** pass pre-fee cash-flow conservation without unresolved `CONVERSION` gaps; **169 / 10,216 (`1.65%`)** pass all 6 directional copy-eligibility checks; **129 / 10,216 (`1.26%`)** remain net-profitable at **2,000 ms (2 s)** copy latency (**105** at ranks `#201+` vs **24** in `#1–#200`, a **4.38×** uncrowded pool).
+- **Market-Sector HHI Specialization (`2,182` `/v2/activity`-classified wallets):** **`sports`** retains **98 / 1,054 (`9.30%`)** 2s-resilient survivors (median post-fee ROI **`+11.41%`**, median `sector_hhi = 1.0`) vs **`crypto`** **23 / 640 (`3.59%`)** and **`politics`** **3 / 289 (`1.04%`)** — single-sector specialists account for **99.2%** of 2s survivors.
+- **4-Platform Multi-ATS Hiring Pool (`359` strictly domain-verified companies across Ashby `256`, Greenhouse `84`, Lever `13` & Workday `6` · `11,790` open roles · `3,816` remote):** Bound via first-party HTML link attributes, redirects, or job-URL domain ownership (`evidence_version = 4`, unverified slug collisions rejected fail-closed).
 - **Google Ads Transparency Pool (`768` probed B2B domains · `454` active domains · `13,253` field-`"14"` domain-bound creatives · `314` verified zero-ads).**
-- **Public coverage exports:** [`b2b-verified-coverage.csv`](https://tibo-official.github.io/samples/b2b-verified-coverage.csv) (`792` verified B2B domains · 9 columns) · [`catalog-coverage.json`](https://tibo-official.github.io/samples/catalog-coverage.json) (aggregate pool, board & rank-tier metrics).
+- **Public coverage exports:** [`b2b-verified-coverage.csv`](https://tibo-official.github.io/samples/b2b-verified-coverage.csv) (`820` verified B2B domains · 9 columns) · [`catalog-coverage.json`](https://tibo-official.github.io/samples/catalog-coverage.json) (aggregate pool, board & rank-tier metrics).
 
 ---
 
