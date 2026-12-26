@@ -31,13 +31,13 @@ Every benchmark ships with a pure Python 3.9+ standard-library recompute bundle 
 
 ---
 
-## Precomputed Instant-Sample Coverage (`7,060` Verified Targets · `2026-12-26`)
+## Precomputed Instant-Sample Coverage (`10,118` Verified Targets · `2026-12-26`)
 
-- **Polymarket Multi-Board Pool (`6,280` distinct wallets across `day/week/month/all` × `PNL/VOLUME`):** **541 / 6,280 (`8.61%`)** pass pre-fee cash-flow conservation without unresolved `CONVERSION` gaps; **113 / 6,280 (`1.80%`)** pass all 6 directional copy-eligibility checks (best density `day:PNL` **58/1853** [`3.13%`]; `day:VOLUME` **214/1958** [`10.93%`] conserved).
-- **Multi-page rank depth:** ranks `#1–200` **34/1,147** copy-eligible (`2.96%`) · **102/1,147** conserved (`8.89%`); ranks `#201+` **79/5,133** copy-eligible (`1.54%`) · **439/5,133** conserved (`8.55%`).
-- **Multi-ATS Hiring Pool (`295` strictly domain-verified companies · `10,194` open roles · `2,959` remote):** Bound via first-party HTML link attributes or job-URL domain ownership (`evidence_version = 4`, unverified slug collisions rejected fail-closed).
+- **Polymarket Multi-Board Pool (`9,326` distinct wallets across `day/week/month/all` × `PNL/VOLUME`):** **866 / 9,326 (`9.29%`)** pass pre-fee cash-flow conservation without unresolved `CONVERSION` gaps; **156 / 9,326 (`1.67%`)** pass all 6 directional copy-eligibility checks (best density `day:PNL` **78/2766** [`2.82%`]; `all:PNL` **250/2188** [`11.43%`] conserved).
+- **Multi-page rank depth:** ranks `#1–200` **34/1,148** copy-eligible (`2.96%`) · **102/1,148** conserved (`8.89%`); ranks `#201+` **122/8,178** copy-eligible (`1.49%`) · **764/8,178** conserved (`9.34%`).
+- **Multi-ATS Hiring Pool (`325` strictly domain-verified companies · `11,261` open roles · `3,660` remote):** Bound via first-party HTML link attributes or job-URL domain ownership (`evidence_version = 4`, unverified slug collisions rejected fail-closed).
 - **Google Ads Transparency Pool (`768` probed B2B domains · `454` active domains · `13,253` field-`"14"` domain-bound creatives · `314` verified zero-ads).**
-- **Public coverage exports:** [`b2b-verified-coverage.csv`](https://tibo-official.github.io/samples/b2b-verified-coverage.csv) (`780` verified B2B domains · 9 columns) · [`catalog-coverage.json`](https://tibo-official.github.io/samples/catalog-coverage.json) (aggregate pool, board & rank-tier metrics).
+- **Public coverage exports:** [`b2b-verified-coverage.csv`](https://tibo-official.github.io/samples/b2b-verified-coverage.csv) (`792` verified B2B domains · 9 columns) · [`catalog-coverage.json`](https://tibo-official.github.io/samples/catalog-coverage.json) (aggregate pool, board & rank-tier metrics).
 
 ---
 
