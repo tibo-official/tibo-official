@@ -25,9 +25,20 @@ Zero-private-key Polymarket execution-adjusted wallet audits (`10,216` wallets) 
 
 | Endpoint | Format | What Agents & CLI Scripts Consume |
 | --- | --- | --- |
-| [`/llms.txt`](https://tibo-official.github.io/llms.txt) | `text/plain` (`llms.txt` v6.2) | Compact index of all 10 micro-apps (incl. [`/faq/`](https://tibo-official.github.io/faq/), [`/estimator/`](https://tibo-official.github.io/estimator/) & [`/cookbook/`](https://tibo-official.github.io/cookbook/)), 5 flat-price SKUs (`$39`-`$149`) across `33` slices (`346` preview rows), 11 JSON sample feeds, all 10 live Gists, 2 Colab/Jupyter notebooks, [Paid Bundle Anatomy](https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md), [5-Min Cloner Cookbook](https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md), and `<5m` ordering endpoints |
-| [`/llms-full.txt`](https://tibo-official.github.io/llms-full.txt) | `text/plain` (full spec v6.2) | Complete column-by-column schemas for all 5 SKUs, 5-file `.tar.gz` [Paid Bundle Anatomy](https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md), [5-Min Cloner Cookbook](https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md) & `SHA256SUMS.txt` commands, all `33` `INQ-SELF-*` tickets, all 10 Gists, 2 Colab notebooks, and 8-rail / 5-chain finality rules |
-| [`/ai-catalog.json`](https://tibo-official.github.io/ai-catalog.json) | RFC 8259 JSON (v6.2) | Machine-readable catalog of `11,088` targets, 10 micro-apps, 11 JSON feeds, 5 SKUs, `33` precomputed slices (`346` preview rows) with `preview_rows_sha256` / `public_sample_csv_sha256`, 10 Gists, 2 notebooks, Paid Bundle Anatomy & Cloner Cookbook specs, and V10-03 router-verified `mailto` / `issue_url` / checkout deep links |
+| [`/llms.txt`](https://tibo-official.github.io/llms.txt) | `text/plain` (`llms.txt` v6.3) | Compact index of all 10 micro-apps (incl. [`/faq/`](https://tibo-official.github.io/faq/), [`/estimator/`](https://tibo-official.github.io/estimator/) & [`/cookbook/`](https://tibo-official.github.io/cookbook/)), 5 flat-price SKUs (`$39`-`$149`) across `33` slices (`346` preview rows), 11 JSON sample feeds, all 10 live Gists, 2 Colab/Jupyter notebooks, [`scripts/quote_and_verify.py`](https://github.com/tibo-official/polyedge-audit/blob/main/scripts/quote_and_verify.py), [Paid Bundle Anatomy](https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md), [5-Min Cloner Cookbook](https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md), and `<5m` ordering endpoints |
+| [`/llms-full.txt`](https://tibo-official.github.io/llms-full.txt) | `text/plain` (full spec v6.3) | Complete column-by-column schemas for all 5 SKUs, 5-file `.tar.gz` [Paid Bundle Anatomy](https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md), [5-Min Cloner Cookbook](https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md), [`scripts/quote_and_verify.py`](https://github.com/tibo-official/polyedge-audit/blob/main/scripts/quote_and_verify.py) & `SHA256SUMS.txt` commands, all `33` `INQ-SELF-*` tickets, all 10 Gists, 2 Colab notebooks, and 8-rail / 5-chain finality rules |
+| [`/ai-catalog.json`](https://tibo-official.github.io/ai-catalog.json) | RFC 8259 JSON (v6.3) | Machine-readable catalog of `11,088` targets, 10 micro-apps, 11 JSON feeds, 5 SKUs, `33` precomputed slices (`346` preview rows) with `preview_rows_sha256` / `public_sample_csv_sha256`, 10 Gists, 2 notebooks, `scripts/quote_and_verify.py`, Paid Bundle Anatomy & Cloner Cookbook specs, and V10-03 router-verified `mailto` / `issue_url` / checkout deep links |
+
+---
+
+## 30-Second Cloner Terminal Quickstart
+
+Verify all `4` pinned CSVs, browse all `33` slices (`346` preview rows across `5` SKUs), and compose deterministic stablecoin quote requests (`528` slice x rail x channel combinations across `8` rails) offline with our in-repo stdlib CLI [`scripts/quote_and_verify.py`](https://github.com/tibo-official/polyedge-audit/blob/main/scripts/quote_and_verify.py) (`81,928` bytes · SHA-256 `72a5f7c5a17a223ae8e674603347319e51a8bc05d4dd1ec426c77424e91681ac` · `0` network imports · `21` offline self-test checks):
+
+```bash
+git clone https://github.com/tibo-official/polyedge-audit.git && cd polyedge-audit
+python3 scripts/quote_and_verify.py --self-test && python3 scripts/quote_and_verify.py list-slices
+```
 
 ---
 
@@ -122,6 +133,7 @@ Every paid pack ships as a single deterministic 5-file `.tar.gz` archive (`data.
 
 ## Open-Source CLI & Zero-Dependency Recompute Benchmarks
 
+- **In-Repo Offline Sample Verifier & Quote CLI ([`scripts/quote_and_verify.py`](https://github.com/tibo-official/polyedge-audit/blob/main/scripts/quote_and_verify.py), SHA-256 `72a5f7c5a17a223a`):** Zero-network-import Python 3.9+ stdlib script (`python3 scripts/quote_and_verify.py --self-test && python3 scripts/quote_and_verify.py list-slices`) verifying all 4 CSV samples, 33 slices, and 528 stablecoin quote combinations (`21` self-tests).
 - **Open-Source CLI ([`tibo-official/polyedge-audit`](https://github.com/tibo-official/polyedge-audit), MIT):** Pure Python 3.9+ stdlib CLI for read-only Data API v2 wallet/leaderboard screening and live CLOB `/book` `$500` / `$2,000` VWAP slippage + CLOB V2 dynamic taker fee checks.
 - **Benchmark #1 (`polymarket-top200-audit`):** [Live Report](https://tibo-official.github.io/reports/polymarket-top200-audit/) · [Offline Recompute Bundle](https://github.com/tibo-official/polyedge-audit/tree/main/reports/polymarket-top200-audit) (`python3 -I recompute.py`, `diff_count == 0`).
 - **Benchmark #2 (`ai-saas-signals-2026q4`):** [Live Report](https://tibo-official.github.io/reports/ai-saas-signals-2026q4/) · [Offline Recompute Bundle](https://github.com/tibo-official/polyedge-audit/tree/main/reports/ai-saas-signals-2026q4) (`python3 -I recompute.py`, `diff_count == 0`).
